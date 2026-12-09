@@ -1,5 +1,7 @@
 # quizplay 🎯
 
+> **quizplay has moved.** Its games and lessons are now part of the blearning site (https://barakkol33.github.io/blearning-online/app/), and every old quizplay link forwards there (`redirect/`). This repository is archived; the code below is kept for reference.
+
 A general app for learning through games. Content comes as **projects** made of plain JSON files. The app is just the player.
 
 **Site:** https://barakkol33.github.io/quizplay/

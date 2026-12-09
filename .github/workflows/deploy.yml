@@ -1,9 +1,12 @@
 name: deploy
 
+# quizplay moved into the merged blearning site (its games are there, its links are aliases).
+# The site now only forwards: redirect/index.html sends /quizplay/#/<route> to the same place there.
+# The app's code stays in the repo for reference; it is no longer built.
+
 on:
   push:
     branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -19,28 +22,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/upload-pages-artifact@v4
         with:
-          node-version: 22
-          cache: npm
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 8
-      - run: npm ci
-      - run: npm run validate
-      - run: npm run check-java
-      - run: npm run build
-      - run: cp -r schemas dist/schemas
-      - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main'
-        with:
-          path: dist
+          path: redirect
 
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
